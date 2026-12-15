@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-wsm
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.samoamarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-wsm")
+  (:iri-base "https://itonami.cloud/ns/samoa-market-entry-compliance#")
+
+  (class :samoa-market-entry-compliance/ProcurementAuthorityTier
+    (:extends [:kotoba/Resource])
+    (:implements [:samoa-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :samoa-market-entry-compliance/entityId)
+    (:required [:samoa-market-entry-compliance/entityId :samoa-market-entry-compliance/tierCode :samoa-market-entry-compliance/thresholdAmount :samoa-market-entry-compliance/approvingBody :samoa-market-entry-compliance/statutoryBasis :samoa-market-entry-compliance/isActive :samoa-market-entry-compliance/lastAmended])
+    (:invariant "Every ComplianceGovernorDecision must cite at least one StatutoryInstrument and must be produced by the MarketEntryComplianceGovernor, never")
+    (:meaning "Independent governance actor that drives the StateGraph pipeline and seals decisions behind a governor contract, ensuring no single phase ca"))
+
+  (class :samoa-market-entry-compliance/MarketEntryApplication
+    (:extends [:kotoba/Resource])
+    (:implements [:samoa-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :samoa-market-entry-compliance/entityId)
+    (:required [:samoa-market-entry-compliance/entityId :samoa-market-entry-compliance/applicationId :samoa-market-entry-compliance/applicantName :samoa-market-entry-compliance/registrationNumber :samoa-market-entry-compliance/submissionDate :samoa-market-entry-compliance/currentPhase :samoa-market-entry-compliance/isForeignInvestment])
+    (:invariant "No MarketEntryApplication may be approved at a tier below the one whose thresholdAmount is exceeded by the application's value; escalation i")
+    (:meaning "Multi-tier authority ladder defined by Treasury Instructions Part K and B4 Schedule, mapping monetary thresholds to the appropriate approvin"))
+
+  (class :samoa-market-entry-compliance/StatutoryInstrument
+    (:extends [:kotoba/Resource])
+    (:implements [:samoa-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :samoa-market-entry-compliance/entityId)
+    (:required [:samoa-market-entry-compliance/entityId :samoa-market-entry-compliance/instrumentId :samoa-market-entry-compliance/instrumentType :samoa-market-entry-compliance/title :samoa-market-entry-compliance/sectionReference :samoa-market-entry-compliance/effectiveDate :samoa-market-entry-compliance/isAmended])
+    (:invariant "AuditLedgerEntry records are append-only; no entry may be modified or deleted after being recorded, and each entry must carry a valid payloa")
+    (:meaning "DatomicStore-backed immutable ledger recording every state transition, governor query, and fact retrieval for full traceability of the compl"))
+
+  (class :samoa-market-entry-compliance/ComplianceGovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:samoa-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :samoa-market-entry-compliance/entityId)
+    (:required [:samoa-market-entry-compliance/entityId :samoa-market-entry-compliance/decisionId :samoa-market-entry-compliance/decisionOutcome :samoa-market-entry-compliance/governorVersion :samoa-market-entry-compliance/rationale :samoa-market-entry-compliance/decisionTimestamp :samoa-market-entry-compliance/requiresEscalation])
+    (:invariant "If a MarketEntryApplication has isForeignInvestment set to true, the pipeline must not reach the DECISION phase without a completed Foreign")
+    (:meaning "Conditional gate in the StateGraph that activates the Foreign Investment Act 2000 (as amended 2011) verification path when isForeignInvestme"))
+
+  (class :samoa-market-entry-compliance/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:samoa-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :samoa-market-entry-compliance/entityId)
+    (:required [:samoa-market-entry-compliance/entityId :samoa-market-entry-compliance/entryId :samoa-market-entry-compliance/eventType :samoa-market-entry-compliance/payloadHash :samoa-market-entry-compliance/recordedAt :samoa-market-entry-compliance/actorId])
+    (:invariant "Every ComplianceGovernorDecision rationale must reference only StatutoryInstrument records present in the grounded dossier; citations to ins")
+    (:meaning "Verified Samoa dossier layer that grounds all governor reasoning in enacted law, preventing hallucinated or unverified statutory citations."))
+
+  (class :samoa-market-entry-compliance/BusinessLicenceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:samoa-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :samoa-market-entry-compliance/entityId)
+    (:required [:samoa-market-entry-compliance/entityId :samoa-market-entry-compliance/licenceId :samoa-market-entry-compliance/licenceType :samoa-market-entry-compliance/issuingAuthority :samoa-market-entry-compliance/expiryDate :samoa-market-entry-compliance/isRenewable :samoa-market-entry-compliance/linkedApplicationId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A business licence, TIN, or VAGST registration issued by the Ministry of Customs and Revenue."))
+
+  (relation :samoa-market-entry-compliance/applicationHasAuthorityTier
+    (:from :samoa-market-entry-compliance/MarketEntryApplication)
+    (:to :samoa-market-entry-compliance/ProcurementAuthorityTier)
+    (:foreign-key :samoa-market-entry-compliance/entityId))
+
+  (relation :samoa-market-entry-compliance/applicationHasGovernorDecision
+    (:from :samoa-market-entry-compliance/MarketEntryApplication)
+    (:to :samoa-market-entry-compliance/ComplianceGovernorDecision)
+    (:foreign-key :samoa-market-entry-compliance/entityId))
+
+  (relation :samoa-market-entry-compliance/governorDecisionCitesInstrument
+    (:from :samoa-market-entry-compliance/ComplianceGovernorDecision)
+    (:to :samoa-market-entry-compliance/StatutoryInstrument)
+    (:foreign-key :samoa-market-entry-compliance/entityId))
+
+  (relation :samoa-market-entry-compliance/applicationHasAuditEntries
+    (:from :samoa-market-entry-compliance/MarketEntryApplication)
+    (:to :samoa-market-entry-compliance/AuditLedgerEntry)
+    (:foreign-key :samoa-market-entry-compliance/entityId))
+
+  (relation :samoa-market-entry-compliance/applicationHasLicenceRecord
+    (:from :samoa-market-entry-compliance/MarketEntryApplication)
+    (:to :samoa-market-entry-compliance/BusinessLicenceRecord)
+    (:foreign-key :samoa-market-entry-compliance/entityId))
+
+  (action :samoa-market-entry-compliance/submit-market-entry-application
+    (:target :samoa-market-entry-compliance/MarketEntryApplication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new market-entry application and initiates the langgraph-clj StateGraph pipeline for compliance assessment."))
+
+  (action :samoa-market-entry-compliance/advance-application-phase
+    (:target :samoa-market-entry-compliance/MarketEntryApplication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions the application to the next phase in the StateGraph pipeline, recording the transition in the audit ledger."))
+
+  (action :samoa-market-entry-compliance/issue-governor-decision
+    (:target :samoa-market-entry-compliance/ComplianceGovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produces an immutable compliance decision from the Market-Entry Compliance Governor, sealed behind the independent governor contract."))
+
+  (action :samoa-market-entry-compliance/register-statutory-instrument
+    (:target :samoa-market-entry-compliance/StatutoryInstrument)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new or amended statutory instrument into the grounded Samoa dossier used by the compliance governor."))
+
+  (action :samoa-market-entry-compliance/renew-business-licence
+    (:target :samoa-market-entry-compliance/BusinessLicenceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates renewal of an expiring business licence, TIN, or VAGST registration with the Ministry of Customs and Revenue."))
+
+)
