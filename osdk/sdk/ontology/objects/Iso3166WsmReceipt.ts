@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryApplication } from './MarketEntryApplication.js';
+import type { Iso3166WsmSchemeEntry } from './Iso3166WsmSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProcurementAuthorityTier {
+export namespace Iso3166WsmReceipt {
   export type PropertyKeys =
-    | 'approvingBody'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastAmended'
-    | 'statutoryBasis'
-    | 'thresholdAmount'
-    | 'tierCode'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly applications: $SingleLinkAccessor<MarketEntryApplication>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166WsmSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovingBody'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly approvingBody: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +58,6 @@ export namespace ProcurementAuthorityTier {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,33 +70,39 @@ export namespace ProcurementAuthorityTier {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastAmended'
+     *   display name: 'ReceiptId'
      */
-    readonly lastAmended: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'StatutoryBasis'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly statutoryBasis: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ThresholdAmount'
+     *   display name: 'RootCid'
      */
-    readonly thresholdAmount: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TierCode'
+     *   display name: 'SchemeEntryId'
      */
-    readonly tierCode: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace ProcurementAuthorityTier {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProcurementAuthorityTier, ProcurementAuthorityTier.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166WsmReceipt, Iso3166WsmReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcurementAuthorityTier.Props = keyof ProcurementAuthorityTier.Props,
-  > = $Osdk.Instance<ProcurementAuthorityTier, OPTIONS, K>;
+    K extends keyof Iso3166WsmReceipt.Props = keyof Iso3166WsmReceipt.Props,
+  > = $Osdk.Instance<Iso3166WsmReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcurementAuthorityTier.Props = keyof ProcurementAuthorityTier.Props,
+    K extends keyof Iso3166WsmReceipt.Props = keyof Iso3166WsmReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProcurementAuthorityTier extends $ObjectTypeDefinition {
+export interface Iso3166WsmReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProcurementAuthorityTier';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166WsmReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProcurementAuthorityTier.ObjectSet;
-    props: ProcurementAuthorityTier.Props;
-    linksType: ProcurementAuthorityTier.Links;
-    strictProps: ProcurementAuthorityTier.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ProcurementAuthorityTier';
-    description: 'A tier in the multi-tier procurement-authority ladder defined by Ministry of Finance Treasury Instructions Section 6 Part K and B4 Schedule under the Public Finance Management Act';
-    displayName: 'Procurement Authority Tier';
+    objectSet: Iso3166WsmReceipt.ObjectSet;
+    props: Iso3166WsmReceipt.Props;
+    linksType: Iso3166WsmReceipt.Links;
+    strictProps: Iso3166WsmReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166WsmReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-WSM.';
+    displayName: 'ISO3166-WSM Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface ProcurementAuthorityTier extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applications: $ObjectMetadata.Link<MarketEntryApplication, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166WsmSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovingBody'
+       *   display name: 'CanonicalTargetId'
        */
-      approvingBody: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,12 +193,6 @@ export interface ProcurementAuthorityTier extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -204,33 +205,39 @@ export interface ProcurementAuthorityTier extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastAmended'
+       *   display name: 'ReceiptId'
        */
-      lastAmended: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatutoryBasis'
+       *   display name: 'RepositoryAnchorId'
        */
-      statutoryBasis: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ThresholdAmount'
+       *   display name: 'RootCid'
        */
-      thresholdAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TierCode'
+       *   display name: 'SchemeEntryId'
        */
-      tierCode: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface ProcurementAuthorityTier extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ProcurementAuthorityTier';
+    rid: 'ri.Iso3166WsmReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProcurementAuthorityTier = {
+export const Iso3166WsmReceipt = {
   type: 'object',
-  apiName: 'ProcurementAuthorityTier',
+  apiName: 'Iso3166WsmReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProcurementAuthorityTier',
+    rid: 'ri.Iso3166WsmReceipt',
   },
-} satisfies ProcurementAuthorityTier & { internalDoNotUseMetadata: { rid: string } } as ProcurementAuthorityTier;
+} satisfies Iso3166WsmReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166WsmReceipt;
